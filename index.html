@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Hamara Parivar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #fbf8f3;
+    --paper: #ffffff;
+    --ink: #2a2420;
+    --muted: #82766b;
+    --hair: #eee5da;
+    --line: #d6c7b6;
+
+    --root: #b06a2c;   --root-2: #e0a15e;  --root-soft: #fbefe2;
+    --male: #2f68a8;   --male-2: #6fa3dc;  --male-soft: #eaf2fb;
+    --female: #c0457a; --female-2: #ec8db4; --female-soft: #fcebf2;
+
+    --shadow: 0 1px 2px rgba(70,45,20,.05), 0 8px 24px -6px rgba(70,45,20,.12);
+    --shadow-hover: 0 2px 4px rgba(70,45,20,.06), 0 16px 32px -8px rgba(70,45,20,.20);
+    --serif: "Fraunces", Georgia, "Times New Roman", serif;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--ink);
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    padding-inline: 16px;
+    background:
+      radial-gradient(900px 420px at 8% -8%, #fde3cc 0%, transparent 60%),
+      radial-gradient(800px 420px at 100% 0%, #e2efe3 0%, transparent 60%),
+      radial-gradient(700px 500px at 50% 110%, #f6e6ee 0%, transparent 60%),
+      var(--bg);
+    background-attachment: fixed;
+  }
+
+  /* ---------- Header ---------- */
+  header {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding-block: clamp(36px, 7vw, 72px) 8px;
+    text-align: center;
+  }
+  .emblem {
+    width: 64px; height: 64px;
+    margin: 0 auto 14px;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #fff, var(--root-soft));
+    box-shadow: var(--shadow), inset 0 0 0 1px #f0dcc6;
+    color: var(--root);
+  }
+  .emblem svg { width: 34px; height: 34px; }
+  .eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--root);
+    margin-bottom: 6px;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: clamp(2.2rem, 6vw, 3.6rem);
+    line-height: 1.05;
+    margin: 0 0 10px;
+    letter-spacing: -0.015em;
+  }
+  h1 em {
+    font-style: normal;
+    background: linear-gradient(90deg, var(--root), #c9572f 50%, var(--female));
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+  }
+  .sub { color: var(--muted); margin: 0 auto; max-width: 46ch; }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 640px;
+    margin: 28px auto 0;
+  }
+  .stat {
+    background: rgba(255,255,255,.75);
+    backdrop-filter: blur(6px);
+    border: 1px solid var(--hair);
+    border-radius: 14px;
+    padding: 12px 8px;
+    box-shadow: 0 1px 2px rgba(70,45,20,.04);
+  }
+  .stat b {
+    display: block;
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+  .stat span { font-size: 12px; color: var(--muted); }
+
+  .legend {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px;
+    margin-top: 18px; font-size: 13px; color: var(--muted);
+  }
+  .legend span::before {
+    content: ""; display: inline-block; width: 10px; height: 10px;
+    border-radius: 50%; margin-right: 7px; vertical-align: -1px;
+  }
+  .legend .l-r::before { background: linear-gradient(135deg, var(--root-2), var(--root)); }
+  .legend .l-m::before { background: linear-gradient(135deg, var(--male-2), var(--male)); }
+  .legend .l-f::before { background: linear-gradient(135deg, var(--female-2), var(--female)); }
+
+  /* ---------- Tree shell ---------- */
+  .tree-wrap {
+    max-width: 1180px;
+    margin: 32px auto 0;
+    padding: 36px 16px 40px;
+    background: rgba(255,255,255,.55);
+    border: 1px solid var(--hair);
+    border-radius: 24px;
+    box-shadow: 0 1px 2px rgba(70,45,20,.03);
+    overflow-x: auto;
+  }
+  .tree { margin: 0 auto; }
+  .tree ul { list-style: none; margin: 0; padding: 0; }
+  .tree li { position: relative; }
+
+  /* ---------- Card ---------- */
+  .card {
+    position: relative;
+    background: var(--paper);
+    border: 1px solid var(--hair);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    padding: 14px 16px;
+    text-align: center;
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: color-mix(in srgb, var(--c) 30%, var(--hair)); }
+  .card.m { --c: var(--male);   --c2: var(--male-2);   --s: var(--male-soft); }
+  .card.f { --c: var(--female); --c2: var(--female-2); --s: var(--female-soft); }
+  .card.r { --c: var(--root);   --c2: var(--root-2);   --s: var(--root-soft); }
+
+  .avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    margin: 0 auto 10px;
+    display: grid; place-items: center;
+    background: linear-gradient(140deg, var(--c2), var(--c));
+    color: #fff;
+    font-weight: 600; font-size: 17px;
+    box-shadow: 0 0 0 4px var(--s), 0 4px 10px -2px color-mix(in srgb, var(--c) 45%, transparent);
+    flex: none;
+  }
+  .info { min-width: 0; }
+  .name {
+    font-weight: 600;
+    outline: none;
+    border-radius: 6px;
+    padding: 1px 5px;
+    cursor: text;
+    display: inline-block;
+    min-width: 2ch;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .name:hover { background: #f6f1ea; }
+  .name:focus { background: #fff8e6; box-shadow: 0 0 0 2px #ecc884; }
+  .meta {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+    gap: 6px; margin-top: 6px;
+  }
+  .pill {
+    font-size: 11px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: .07em;
+    color: var(--c);
+    background: var(--s);
+    border-radius: 999px;
+    padding: 2px 9px;
+  }
+  .count { font-size: 12px; color: var(--muted); }
+
+  /* Root card */
+  .card.r {
+    min-width: 220px;
+    padding: 22px 26px 18px;
+    background:
+      linear-gradient(var(--paper), var(--paper)) padding-box,
+      linear-gradient(135deg, var(--root-2), #f2d3b0 40%, var(--female-2)) border-box;
+    border: 2px solid transparent;
+  }
+  .card.r .avatar { width: 64px; height: 64px; font-size: 26px; font-family: var(--serif); box-shadow: 0 0 0 6px var(--s), 0 8px 18px -4px color-mix(in srgb, var(--c) 50%, transparent); }
+  .card.r .name { font-family: var(--serif); font-size: 1.45rem; }
+  .crown {
+    position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+    background: var(--paper);
+    border: 1px solid #f0dcc6;
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--root);
+    white-space: nowrap;
+  }
+
+  /* Entrance animation */
+  @media (prefers-reduced-motion: no-preference) {
+    .card { animation: rise .55s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--d, 0) * 70ms); }
+    @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  }
+
+  /* ---------- Desktop / tablet: top-down tree ---------- */
+  @media (min-width: 721px) {
+    .tree { display: flex; width: max-content; }
+    .tree ul { position: relative; display: flex; justify-content: center; padding-top: 32px; }
+    .tree > ul { padding-top: 0; }
+    .tree li { display: flex; flex-direction: column; align-items: center; padding: 32px 9px 0; }
+    .tree > ul > li { padding-top: 0; }
+
+    .tree li::before, .tree li::after {
+      content: ""; position: absolute; top: 0;
+      width: 50%; height: 32px;
+      border-top: 2px solid var(--line);
+    }
+    .tree li::before { right: 50%; }
+    .tree li::after  { left: 50%; border-left: 2px solid var(--line); }
+    .tree li:only-child::before, .tree li:only-child::after { display: none; }
+    .tree li:only-child { padding-top: 0; }
+    .tree li:first-child::before, .tree li:last-child::after { border: 0 none; }
+    .tree li:last-child::before { border-right: 2px solid var(--line); border-radius: 0 12px 0 0; }
+    .tree li:first-child::after { border-radius: 12px 0 0 0; }
+    .tree ul ul::before {
+      content: ""; position: absolute; top: 0; left: 50%;
+      height: 32px; border-left: 2px solid var(--line);
+    }
+
+    .card.c2 { min-width: 150px; }
+    .card.c3 { min-width: 96px; padding: 12px 10px; }
+    .card.c3 .avatar { width: 34px; height: 34px; font-size: 14px; margin-bottom: 8px; box-shadow: 0 0 0 3px var(--s); }
+    .card.c3 .name { font-size: 14px; }
+    .card.c3 .pill { font-size: 10px; padding: 1px 7px; }
+    .tree li li li { padding-inline: 5px; }
+  }
+
+  /* ---------- Mobile: vertical, indented tree ---------- */
+  @media (max-width: 720px) {
+    .tree-wrap { padding: 28px 14px 22px; border-radius: 20px; margin-top: 24px; }
+    .stats { gap: 8px; margin-top: 22px; }
+    .stat { padding: 10px 4px; border-radius: 12px; }
+    .stat b { font-size: 1.35rem; }
+    .stat span { font-size: 11px; }
+
+    .tree ul ul { padding-left: 26px; }
+    .tree li { padding-top: 12px; }
+    .tree > ul > li { padding-top: 0; }
+
+    /* vertical rail on each child */
+    .tree ul ul > li::before {
+      content: ""; position: absolute;
+      left: -15px; top: 0; bottom: 0;
+      border-left: 2px solid var(--line);
+    }
+    .tree ul ul > li:last-child::before { bottom: auto; height: 44px; }
+    /* tick into each child card */
+    .tree ul ul > li > .card::before {
+      content: ""; position: absolute;
+      left: -16px; top: 50%;
+      width: 15px;
+      border-top: 2px solid var(--line);
+    }
+
+    .card {
+      display: flex; align-items: center; gap: 14px;
+      text-align: left;
+      min-height: 64px;
+      padding: 10px 14px;
+    }
+    .avatar { margin: 0; width: 40px; height: 40px; font-size: 16px; }
+    .meta { justify-content: flex-start; margin-top: 3px; }
+    .card.r { flex-direction: column; text-align: center; padding: 26px 18px 18px; }
+    .card.r .meta { justify-content: center; }
+    .card.r .avatar { margin: 0 auto; }
+    .card.r .avatar { width: 56px; height: 56px; font-size: 22px; }
+    .card.c3 .avatar { width: 30px; height: 30px; font-size: 13px; box-shadow: 0 0 0 3px var(--s); }
+    .card.c3 { min-height: 48px; padding: 7px 12px; gap: 12px; border-radius: 12px; }
+    .card.c3 .info { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
+    .card.c3 .meta { margin-top: 0; }
+    .card.c3 .pill { font-size: 10px; }
+    .tree ul ul ul > li { padding-top: 8px; }
+    .tree ul ul ul > li:last-child::before { height: 32px; }
+  }
+
+  /* ---------- Footer ---------- */
+  footer {
+    max-width: 1180px; margin: 0 auto;
+    padding-block: 22px 44px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px;
+    color: var(--muted); font-size: 13px; text-align: center;
+  }
+  .hint svg { width: 15px; height: 15px; vertical-align: -3px; margin-right: 5px; color: var(--root); }
+  .btn {
+    font: inherit; font-size: 13px; font-weight: 500;
+    background: var(--paper); color: var(--ink);
+    border: 1px solid #e4d8ca; border-radius: 999px;
+    padding: 7px 16px; cursor: pointer;
+    transition: background .15s, border-color .15s;
+  }
+  .btn:hover { background: #f6f1ea; border-color: #d9c8b5; }
+  .saved { color: #3d7a4a; font-weight: 500; opacity: 0; transition: opacity .3s; }
+  .saved.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="emblem" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 22V12"/>
+      <path d="M12 12c0-3 2-5 5-5 0 3-2 5-5 5Z"/>
+      <path d="M12 15c0-3-2-5-5-5 0 3 2 5 5 5Z"/>
+      <path d="M12 9c-1.6-1.4-1.6-4 0-6 1.6 2 1.6 4.6 0 6Z"/>
+      <path d="M8 22h8"/>
+    </svg>
+  </div>
+  <span class="eyebrow">Vanshavali</span>
+  <h1>Hamara <em>Parivar</em></h1>
+  <p class="sub">Baba ji se shuru hua ek parivar — teen peedhiyan, ek hi jad.</p>
+
+  <div class="stats">
+    <div class="stat"><b>3</b><span>Peedhiyan</span></div>
+    <div class="stat"><b>12</b><span>Sadasya</span></div>
+    <div class="stat"><b>4</b><span>Bachche</span></div>
+    <div class="stat"><b>7</b><span>Pote</span></div>
+  </div>
+
+  <div class="legend">
+    <span class="l-r">Baba ji</span>
+    <span class="l-m">Ladka</span>
+    <span class="l-f">Ladki</span>
+  </div>
+</header>
+
+<main class="tree-wrap">
+  <div class="tree">
+    <ul>
+      <li>
+        <div class="card r" style="--d:0">
+          <span class="crown">Mukhiya</span>
+          <div class="avatar">B</div>
+          <div class="info">
+            <div class="name" data-id="baba" contenteditable="true" spellcheck="false">Baba ji</div>
+            <div class="meta"><span class="count">4 bachche · 7 pote</span></div>
+          </div>
+        </div>
+        <ul>
+          <li>
+            <div class="card m c2" style="--d:1">
+              <div class="avatar">1</div>
+              <div class="info">
+                <div class="name" data-id="beta1" contenteditable="true" spellcheck="false">Bada Beta</div>
+                <div class="meta"><span class="pill">Beta</span><span class="count">4 bete</span></div>
+              </div>
+            </div>
+            <ul>
+              <li><div class="card m c3" style="--d:5"><div class="avatar">1</div><div class="info"><div class="name" data-id="pota1" contenteditable="true" spellcheck="false">Pota 1</div><div class="meta"><span class="pill">Pota</span></div></div></div></li>
+              <li><div class="card m c3" style="--d:6"><div class="avatar">2</div><div class="info"><div class="name" data-id="pota2" contenteditable="true" spellcheck="false">Pota 2</div><div class="meta"><span class="pill">Pota</span></div></div></div></li>
+              <li><div class="card m c3" style="--d:7"><div class="avatar">3</div><div class="info"><div class="name" data-id="pota3" contenteditable="true" spellcheck="false">Pota 3</div><div class="meta"><span class="pill">Pota</span></div></div></div></li>
+              <li><div class="card m c3" style="--d:8"><div class="avatar">4</div><div class="info"><div class="name" data-id="pota4" contenteditable="true" spellcheck="false">Pota 4</div><div class="meta"><span class="pill">Pota</span></div></div></div></li>
+            </ul>
+          </li>
+          <li>
+            <div class="card m c2" style="--d:2">
+              <div class="avatar">2</div>
+              <div class="info">
+                <div class="name" data-id="beta2" contenteditable="true" spellcheck="false">Chhota Beta</div>
+                <div class="meta"><span class="pill">Beta</span><span class="count">3 bete</span></div>
+              </div>
+            </div>
+            <ul>
+              <li><div class="card m c3" style="--d:9"><div class="avatar">5</div><div class="info"><div class="name" data-id="pota5" contenteditable="true" spellcheck="false">Pota 5</div><div class="meta"><span class="pill">Pota</span></div></div></div></li>
+              <li><div class="card m c3" style="--d:10"><div class="avatar">6</div><div class="info"><div class="name" data-id="pota6" contenteditable="true" spellcheck="false">Pota 6</div><div class="meta"><span class="pill">Pota</span></div></div></div></li>
+              <li><div class="card m c3" style="--d:11"><div class="avatar">7</div><div class="info"><div class="name" data-id="pota7" contenteditable="true" spellcheck="false">Pota 7</div><div class="meta"><span class="pill">Pota</span></div></div></div></li>
+            </ul>
+          </li>
+          <li>
+            <div class="card f c2" style="--d:3">
+              <div class="avatar">1</div>
+              <div class="info">
+                <div class="name" data-id="beti1" contenteditable="true" spellcheck="false">Badi Beti</div>
+                <div class="meta"><span class="pill">Beti</span></div>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div class="card f c2" style="--d:4">
+              <div class="avatar">2</div>
+              <div class="info">
+                <div class="name" data-id="beti2" contenteditable="true" spellcheck="false">Chhoti Beti</div>
+                <div class="meta"><span class="pill">Beti</span></div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</main>
+
+<footer>
+  <span class="hint">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+    Kisi bhi naam pe click karke asli naam likho — apne aap save ho jayega.
+  </span>
+  <button class="btn" id="reset" type="button">Naam reset karo</button>
+  <span class="saved" id="saved" aria-live="polite">✓ Save ho gaya</span>
+</footer>
+
+<script>
+  const KEY = "family-tree-names";
+  const names = document.querySelectorAll(".name[data-id]");
+  const defaults = {};
+  names.forEach(el => defaults[el.dataset.id] = el.textContent);
+
+  let store = {};
+  try { store = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+
+  names.forEach(el => {
+    if (store[el.dataset.id]) el.textContent = store[el.dataset.id];
+    const av = el.closest(".card").querySelector(".avatar");
+    const original = av.textContent;
+    const refresh = () => {
+      const t = el.textContent.trim();
+      av.textContent = (t && t !== defaults[el.dataset.id]) ? t[0].toUpperCase() : original;
+    };
+    refresh();
+    el.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); el.blur(); } });
+    el.addEventListener("input", refresh);
+    el.addEventListener("blur", () => {
+      if (!el.textContent.trim()) el.textContent = defaults[el.dataset.id];
+      store[el.dataset.id] = el.textContent.trim();
+      try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {}
+      refresh();
+      const s = document.getElementById("saved");
+      s.classList.add("show");
+      setTimeout(() => s.classList.remove("show"), 1400);
+    });
+  });
+
+  // Desktop/tablet pe tree ko box ki width me fit karo
+  const wrap = document.querySelector(".tree-wrap");
+  const tree = document.querySelector(".tree");
+  const desktop = window.matchMedia("(min-width: 721px)");
+  function fit() {
+    tree.style.zoom = 1;
+    if (!desktop.matches) return;
+    const cs = getComputedStyle(wrap);
+    const avail = wrap.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const need = tree.scrollWidth;
+    if (need > avail) tree.style.zoom = Math.max(0.55, avail / need);
+  }
+  window.addEventListener("resize", fit);
+  if (document.fonts) document.fonts.ready.then(fit);
+  fit();
+
+  document.getElementById("reset").addEventListener("click", () => {
+    store = {};
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    names.forEach(el => { el.textContent = defaults[el.dataset.id]; el.dispatchEvent(new Event("input")); });
+  });
+</script>
+</body>
+</html>
